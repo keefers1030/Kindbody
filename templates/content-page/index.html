@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interior Page Templates | Kindbody</title>
+<link rel="icon" href="../../assets/favicon/favicon.ico">
+<link rel="stylesheet" href="../../tokens/fonts.css"><link rel="stylesheet" href="../../tokens/colors.css"><link rel="stylesheet" href="../../tokens/typography.css"><link rel="stylesheet" href="../../tokens/spacing.css"><link rel="stylesheet" href="../../tokens/effects.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:var(--kb-cream);color:var(--kb-navy);font-family:var(--font-sans)}
+.rv-bar{background:var(--kb-navy);color:var(--kb-cream)}
+.rv-bar__in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 32px}
+.rv-logo{display:block;width:132px;height:auto}
+.rv-tabs{display:inline-flex;gap:4px;background:rgba(239,233,226,.12);border-radius:var(--radius-pill);padding:4px}
+.rv-tab{all:unset;cursor:pointer;padding:12px 22px;border-radius:var(--radius-pill);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--kb-cream);min-height:20px;transition:background-color var(--duration-base) var(--ease-standard),color var(--duration-base) var(--ease-standard)}
+.rv-tab:hover{background:rgba(239,233,226,.12)}
+.rv-tab[aria-selected="true"]{background:var(--kb-yellow);color:var(--kb-navy)}
+.rv-tab:focus-visible{outline:2px solid var(--kb-yellow);outline-offset:2px}
+.rv-ex{background:var(--kb-white);border-bottom:1px solid var(--border-subtle)}
+.rv-ex__in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 32px}
+.rv-ex__label{font-size:13px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;margin-right:4px}
+.rv-ex a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:2px solid var(--kb-navy);border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--kb-navy);text-decoration:none;transition:background-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
+.rv-ex a:hover{background:var(--kb-navy);color:var(--kb-cream)}
+.rv-ex a:focus-visible{outline:2px solid var(--kb-navy);outline-offset:2px;box-shadow:var(--shadow-focus)}
+.rv-ex a span{margin-left:6px;opacity:.7;font-size:12px}
+.rv-panel{flex:1;min-height:0;display:flex;flex-direction:column}
+.rv-frame{flex:1;min-height:0;display:flex}
+.rv-frame iframe{flex:1;width:100%;border:0;background:var(--kb-white)}
+[hidden]{display:none!important}
+@media (max-width:640px){
+ .rv-bar__in,.rv-ex__in{padding:12px 16px}
+ .rv-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .rv-tab{text-align:center;padding:12px 10px;font-size:12.5px}
+ .rv-ex__label{width:100%}
+}
+</style></head><body>
+<header class="rv-bar"><div class="rv-bar__in">
+<img class="rv-logo" src="../../assets/logos/kindbody-logo-white.svg" alt="Kindbody">
+<div class="rv-tabs" role="tablist" aria-label="Templates">
+<button class="rv-tab" role="tab" id="t-content" aria-controls="p-content" aria-selected="true" data-t="content">Content template</button>
+<button class="rv-tab" role="tab" id="t-directory" aria-controls="p-directory" aria-selected="false" tabindex="-1" data-t="directory">Directory template</button>
+</div>
+</div></header>
+
+<div id="p-content" class="rv-panel" role="tabpanel" aria-labelledby="t-content">
+<nav class="rv-ex" aria-label="Content template examples"><div class="rv-ex__in"><span class="rv-ex__label">Examples</span>
+<a href="employers.html" target="_blank" rel="noopener">Employers<span aria-hidden="true">&#8599;</span></a>
+<a href="members.html" target="_blank" rel="noopener">Members<span aria-hidden="true">&#8599;</span></a>
+<a href="fertility-family-building.html" target="_blank" rel="noopener">Fertility &amp; Family Building<span aria-hidden="true">&#8599;</span></a>
+<a href="why-kindbody.html" target="_blank" rel="noopener">Why Choose Kindbody<span aria-hidden="true">&#8599;</span></a>
+<a href="events.html" target="_blank" rel="noopener">Events &amp; Webinars<span aria-hidden="true">&#8599;</span></a>
+</div></nav>
+<div class="rv-frame"><iframe src="template-content.html" title="Content page template: every component"></iframe></div>
+</div>
+
+<div id="p-directory" class="rv-panel" role="tabpanel" aria-labelledby="t-directory" hidden>
+<nav class="rv-ex" aria-label="Directory template examples"><div class="rv-ex__in"><span class="rv-ex__label">Examples</span>
+<a href="leadership.html" target="_blank" rel="noopener">Leadership<span aria-hidden="true">&#8599;</span></a>
+<a href="locations.html" target="_blank" rel="noopener">Locations<span aria-hidden="true">&#8599;</span></a>
+<a href="kindstories.html" target="_blank" rel="noopener">Our KindStories<span aria-hidden="true">&#8599;</span></a>
+</div></nav>
+<div class="rv-frame"><iframe data-src="template-directory.html" title="Directory page template: every component"></iframe></div>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.rv-tab'));
+  function show(name,focus){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-t')===name, p=document.getElementById('p-'+t.getAttribute('data-t'));
+      t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1;
+      if(on){p.removeAttribute('hidden');var f=p.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('data-src');} if(focus)t.focus();}
+      else p.setAttribute('hidden','');
+    });
+    if(history.replaceState) history.replaceState(null,'','#'+name);
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.getAttribute('data-t'))});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n.getAttribute('data-t'),true);}
+    });
+  });
+  if(location.hash==='#directory') show('directory');
+})();
+</script>
+</body></html>
