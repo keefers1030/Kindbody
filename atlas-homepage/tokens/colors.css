@@ -1,0 +1,64 @@
+/* ATLAS "WARM CURRENT" PALETTE (brand direction sent by Alicia McNamara, Dec 11 2026).
+   The --kb-* variable names are kept so the page markup is unchanged; the values are now Atlas.
+     --kb-navy   = Ink          #142C3B  logo, type, structure
+     --kb-yellow = Current      #00777D  buttons + brand accents (yellow was removed from the brand)
+     --kb-cream  = Warm Ivory   #FAF7F1  primary backgrounds
+     --kb-rose   = Soft Blush   #E8C9BE  member communications
+     --kb-sea    = Sea Glass    #CDE8E3  secondary backgrounds (new)
+     --kb-terracotta = Terracotta #B96A55  selective editorial accents (new)
+   Values marked "derived" are not in the palette; they are tints/shades made for UI states only. */
+:root{
+  --kb-yellow:#00777D;            /* Current (was Kindbody yellow) */
+  --kb-cream:#FAF7F1;             /* Warm Ivory */
+  --kb-navy:#142C3B;              /* Ink */
+  --kb-rose:#E8C9BE;              /* Soft Blush */
+  --kb-sea:#CDE8E3;               /* Sea Glass */
+  --kb-terracotta:#B96A55;        /* Terracotta */
+
+  /* Derived tints/shades. NOT in the Atlas palette: added for UI states only. */
+  --kb-yellow-deep:#005F64;       /* hover/press on Current fills (derived) */
+  --kb-yellow-soft:#CDE8E3;       /* washes, selected rows (Sea Glass) */
+  --kb-navy-deep:#0B1B25;         /* press on Ink fills (derived) */
+  --kb-navy-soft:#5F7482;         /* Ink at reading-safe secondary weight (derived) */
+  --kb-cream-deep:#E9E3D8;        /* hairlines on ivory (derived) */
+  --kb-rose-soft:#F5E6E0;         /* lighter blush (derived) */
+  --kb-white:#FFFFFF;
+  --kb-off-white:#FAF8F5;
+  --kb-grey-100:#F2F1EF;
+  --kb-grey-200:#E3E1DE;
+  --kb-grey-400:#A9A6A1;
+  --kb-grey-600:#6B6864;
+
+  /* Semantic — UI only, derived. Kindbody has no published semantic palette. */
+  --kb-success:#2F6B4F;
+  --kb-success-soft:#E4EFE8;
+  --kb-warning:#9A6B12;
+  --kb-warning-soft:#FBF0D8;
+  --kb-error:#A8322B;
+  --kb-error-soft:#F8E4E2;
+  --kb-info:var(--kb-navy);
+  --kb-info-soft:#E3ECEF;
+
+  /* ALIASES */
+  --text-primary:var(--kb-navy);
+  --text-secondary:#4A6070;
+  --text-muted:var(--kb-grey-600);
+  --text-on-navy:var(--kb-cream);
+  --text-on-yellow:var(--kb-navy);
+  --text-link:var(--kb-navy);
+  --text-link-hover:#00777D;
+
+  --surface-page:var(--kb-cream);
+  --surface-card:var(--kb-white);
+  --surface-raised:var(--kb-off-white);
+  --surface-inverse:var(--kb-navy);
+  --surface-accent:var(--kb-yellow);
+  --surface-accent-soft:var(--kb-yellow-soft);
+  --surface-rose:var(--kb-rose);
+
+  --border-subtle:var(--kb-cream-deep);
+  --border-default:var(--kb-grey-200);
+  --border-strong:var(--kb-navy);
+
+  --focus-ring:var(--kb-navy);
+}
